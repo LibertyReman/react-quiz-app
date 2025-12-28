@@ -43,12 +43,11 @@ export default function QuizPage() {
 
   return (
     <>
-      <Display>
-        {`Q1. ${quizData[quizIndex].question}`}
-      </Display>
-      {
-        // option:現在の要素、index：現在のインデックス
-        quizData[quizIndex].options.map((option, index) => {
+      {/* {}はJSX内でJSを書く際に必要 */}
+      {/* &&：quizDataが存在する時のみ条件付きレンダリング */}
+      {quizData[quizIndex] && <Display>{`Q1. ${quizData[quizIndex].question}`}</Display>}
+      {/* option:現在の要素、index：現在のインデックス */}
+      {quizData[quizIndex] && quizData[quizIndex].options.map((option, index) => {
           return (
             // Reactが各要素を識別できるように key属性を追加
             <Button key={`option-${index}`} onClick={() => handleClick(index)}>
