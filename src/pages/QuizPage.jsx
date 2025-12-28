@@ -1,12 +1,23 @@
+import { useState } from "react";
 import Button from "../components/Button/Button";
 import Display from "../components/Display/Display"
 import quizData from "../data/quiz"
 
 export default function QuizPage() {
-  const quizIndex = 0;
-  const handleClick = (clickeIndex) => {
-    console.log("clickeIndex:", clickeIndex);
-  }
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [answerLogs, setAnswerLogs] = useState([]);
+
+  const handleClick = (clickedIndex) => {
+    if(clickedIndex === quizData[quizIndex].answerIndex) {
+      // 配列更新（...スプレッド構文で全ての既存の配列を並べ、最後にtrueを追加）
+      setAnswerLogs((prev) => [...prev, true])
+    } else {
+      setAnswerLogs((prev) => [...prev, false])
+    }
+    // 関数型更新：確実に値を更新する
+    // useStateの仕様でprevには現在のquizIndexの値が入ってくる
+    setQuizIndex((prev) => prev + 1)
+  };
 
   return (
     <>
